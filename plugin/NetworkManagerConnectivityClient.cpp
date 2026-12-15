@@ -267,9 +267,8 @@ void NetworkManagerConnectivityClient::LimitedInternetNotification::OnLimitedInt
 void NetworkManagerConnectivityClient::notifyLimitedInternetThresholdExpired()
 {
     std::lock_guard<std::mutex> lock(mLock);
-    if (mProbeOnExpiry) {
-        mPendingExpired = true;
-    }
+    mPendingExpired = true;
+    NMLOG_INFO("LIMITED threshold expired: next status read will trigger CCM probe");
 }
 
 NetworkManagerConnectivityClient::NmInternetStatus
